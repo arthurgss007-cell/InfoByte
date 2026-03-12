@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InfoByte - Serviços de Informática. Formatação, limpeza, manutenção e muito mais.">
+    <meta name="author" content="Arthur Gabriel">
+    <meta property="og:title" content="InfoByte - Serviços de Informática">
+    <meta property="og:description" content="Serviços especializados em formatação, limpeza e manutenção de computadores.">
+    <meta property="og:url" content="https://infobyte.com.br">
+    <link rel="canonical" href="https://infobyte.com.br">
+    <title>InfoByte - Serviços de Informática</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00ff00;
+            --primary-dark: #00cc00;
+            --secondary: #00aa00;
+            --dark: #0a0a0a;
+            --dark-card: #141414;
+            --light: #f0f0f0;
+            --gray: #888888;
+            --success: #00ff00;
+            --warning: #ffaa00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--dark);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 255, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 170, 0, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--light);
+            -webkit-text-fill-color: var(--light);
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title .highlight {
+            color: var(--primary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.2), rgba(124, 58, 237, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .service-card .price {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 5%;
+            background: var(--dark-card);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text h2 span {
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image .img-box {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 5%;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .contact-item .info h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item .info p {
+            margin: 0;
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--dark-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark);
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-card);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 0, 0.1);
+        }
+
+        footer p {
+            color: var(--gray);
+        }
+
+        footer .logo {
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--dark-card);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-150%);
+                transition: transform 0.3s;
+            }
+
+            nav.active {
+                transform: translateY(0);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h1 span {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Service Category Tabs */
+        .service-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--dark-card);
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            border-radius: 30px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: modalIn 0.3s;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .modal-service-list {
+            margin: 1rem 0;
+        }
+
+        .modal-service-list li {
+            padding: 0.5rem 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-service-list li i {
+            color: var(--success);
+        }
+
+        /* Loading Animation */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--dark);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <div class="logo-text">
+                InfoByte
+                <span>Serviços de Informática</span>
+            </div>
+        </a>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="nav">
+            <a href="#home">Início</a>
+            <a href="#services">Serviços</a>
+            <a href="#about">Sobre</a>
+            <a href="#contact">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                InfoByte
+                <span>Soluções Completas em Informática</span>
+            </h1>
+            <p>Serviços especializados em formatação, limpeza e manutenção de computadores. Sua máquina como nova novamente!</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-tools"></i> Ver Serviços
+                </a>
+                <a href="https://wa.me/5532984871810" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-whatsapp"></i> Agendar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Nossos <span class="highlight">Serviços</span></h2>
+            <p>Oferecemos soluções completas para seu computador, do básico ao avançado</p>
+        </div>
+
+        <div class="service-tabs">
+            <button class="tab-btn active" onclick="filterServices('all')">Todos</button>
+            <button class="tab-btn" onclick="filterServices('formatacao')">Formatação</button>
+            <button class="tab-btn" onclick="filterServices('limpeza')">Limpeza</button>
+            <button class="tab-btn" onclick="filterServices('manutencao')">Manutenção</button>
+            <button class="tab-btn" onclick="filterServices('redes')">Redes</button>
+        </div>
+
+        <div class="services-grid">
+            <!-- Formatação Windows -->
+            <div class="service-card" data-category="formatacao" onclick="openModal('formatacao-windows')">
+                <div class="service-icon">
+                    <i class="fab fa-windows"></i>
+                </div>
+                <h3>Formatação Windows</h3>
+                <p>Instalação completa do Windows 10/11 com todos os drivers e atualizações.</p>
+            </div>
+
+            <!-- Formatação Linux -->
+            <div class="service-card" data-category="formatacao" onclick="openModal('formatacao-linux')">
+                <div class="service-icon">
+                    <i class="fab fa-linux"></i>
+                </div>
+                <h3>Formatação Linux</h3>
+                <p>Instalação de distribuições Linux (Ubuntu, Mint, Debian, Fedora).</p>
+            </div>
+
+            <div class="service-card" data-category="formatacao" onclick="openModal('formatacao-mac')">
+                <div class="service-icon">
+                    <i class="fab fa-apple"></i>
+                </div>
+                <h3>Formatação macOS</h3>
+                <p>Reinstalação do sistema Apple com backup e recuperação de dados.</p>
+            </div>
+
+            <div class="service-card" data-category="formatacao" onclick="openModal('dual-boot')">
+                <div class="service-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Dual Boot</h3>
+                <p>Instalação de dois sistemas operacionais no mesmo computador.</p>
+            </div>
+
+            <!-- Limpeza -->
+            <div class="service-card" data-category="limpeza" onclick="openModal('limpeza-interna')">
+                <div class="service-icon">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <h3>Limpeza Interna</h3>
+                <p>Remoção de poeira, troca de pasta térmica e limpeza de componentes.</p>
+            </div>
+
+            <div class="service-card" data-category="limpeza" onclick="openModal('limpeza-software')">
+                <div class="service-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Otimização Sistema</h3>
+                <p>Limpeza de arquivos temporários, registro e melhoria de performance.</p>
+            </div>
+
+            <div class="service-card" data-category="limpeza" onclick="openModal('troca-thermal')">
+                <div class="service-icon">
+                    <i class="fas fa-temperature-high"></i>
+                </div>
+                <h3>Troca de Pasta Térmica</h3>
+                <p>Substituição de pasta térmica para melhor refrigeração do processador.</p>
+            </div>
+
+            <!-- Manutenção -->
+            <div class="service-card" data-category="manutencao" onclick="openModal('remocao-virus')">
+                <div class="service-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h3>Remoção de Vírus</h3>
+                <p>Eliminação de malwares, ransomwares e instalação de antivírus.</p>
+            </div>
+
+            <div class="service-card" data-category="manutencao" onclick="openModal('recuperacao-dados')">
+                <div class="service-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Recuperação de Dados</h3>
+                <p>Recuperação de arquivos deletados, HDs danificados e pen drives.</p>
+            </div>
+
+            <div class="service-card" data-category="manutencao" onclick="openModal('upgrade')">
+                <div class="service-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Upgrade de Hardware</h3>
+                <p>Troca de HD por SSD, expansão de memória RAM, upgrade de processador.</p>
+            </div>
+
+            <div class="service-card" data-category="manutencao" onclick="openModal('montagem-pc')">
+                <div class="service-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h3>Montagem de PC</h3>
+                <p>Montagem personalizada de computador gamer, workstation ou escritório.</p>
+            </div>
+
+            <div class="service-card" data-category="manutencao" onclick="openModal('montagem-computador')">
+                <div class="service-icon">
+                    <i class="fas fa-computer"></i>
+                </div>
+                <h3>Montagem de Computador</h3>
+                <p>Montagem e configuração completa de computador personalizado.</p>
+            </div>
+
+            <div class="service-card" data-category="manutencao" onclick="openModal('tela')">
+                <div class="service-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h3>Troca de Tela Notebook</h3>
+                <p>Substituição de tela quebrada ou com defeitos em notebooks.</p>
+            </div>
+
+            <div class="service-card" data-category="manutencao" onclick="openModal('bateria')">
+                <div class="service-icon">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <h3>Troca de Bateria</h3>
+                <p>Substituição de bateria de notebook ou componentes danificados.</p>
+            </div>
+
+            <!-- Redes -->
+            <div class="service-card" data-category="redes" onclick="openModal('rede-wifi')">
+                <div class="service-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h3>Configuração Wi-Fi</h3>
+                <p>Instalação e configuração de roteadores, repetidores e redes Wi-Fi.</p>
+            </div>
+
+            <div class="service-card" data-category="redes" onclick="openModal('rede-cabo')">
+                <div class="service-icon">
+                    <i class="fas fa-ethernet"></i>
+                </div>
+                <h3>Rede Cabeada</h3>
+                <p>Instalação de cabos de rede, switches e configuração de rede local.</p>
+            </div>
+
+            <div class="service-card" data-category="redes" onclick="openModal('compartilhamento')">
+                <div class="service-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h3>Compartilhamento</h3>
+                <p>Configuração de compartilhamento de arquivos e impressoras em rede.</p>
+            </div>
+
+            <div class="service-card" data-category="redes" onclick="openModal('suporte-remoto')">
+                <div class="service-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h3>Suporte Remoto</h3>
+                <p>Atendimento técnico à distância para resolução de problemas rápidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre a <span>InfoByte</span></h2>
+                <p>Olá! Meu nome é <strong>Arthur Gabriel</strong> e sou o fundador da InfoByte. Com anos de experiência no setor de tecnologia, dedico-me a oferecer serviços de informática de qualidade.</p>
+                <p>Minha missão é fornecer soluções rápidas, eficientes e acessíveis para manter seu computador funcionando perfeitamente. Seja para formatação, limpeza ou manutenção, estou pronto para ajudar!</p>
+                <p>Atendo tanto clientes residenciais quanto empresas, sempre com transparência e compromisso.</p>
+            </div>
+            <div class="about-image">
+                <div class="img-box">
+                    <i class="fas fa-microchip"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Entre em <span style="color: var(--primary);">Contato</span></h2>
+                <p>Estamos prontos para atender você. Entre em contato para dúvidas ou agendamento!</p>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div class="info">
+                        <h4>WhatsApp / Telefone</h4>
+                        <p>(32) 98487-1810</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="info">
+                        <h4>E-mail</h4>
+                        <p>arthurgss007@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="info">
+                        <h4>Atendimento</h4>
+                        <p>Presencial e Remoto</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div class="info">
+                        <h4>Horário de Atendimento</h4>
+                        <p>Seg a Sex: 8h às 18h | Sáb: 8h às 12h</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="sendToWhatsapp(event)">
+                <h3>Solicitar Orçamento</h3>
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Serviço desejado</label>
+                    <select id="service" name="service" required>
+                        <option value="">Selecione um serviço</option>
+                        <option value="Formatação Windows">Formatação Windows</option>
+                        <option value="Formatação Linux">Formatação Linux</option>
+                        <option value="Formatação macOS">Formatação macOS</option>
+                        <option value="Limpeza Interna">Limpeza Interna</option>
+                        <option value="Otimização Sistema">Otimização Sistema</option>
+                        <option value="Troca de Pasta Térmica">Troca de Pasta Térmica</option>
+                        <option value="Remoção de Vírus">Remoção de Vírus</option>
+                        <option value="Recuperação de Dados">Recuperação de Dados</option>
+                        <option value="Upgrade de Hardware">Upgrade de Hardware</option>
+                        <option value="Montagem de PC">Montagem de PC</option>
+                        <option value="Montagem de Computador">Montagem de Computador</option>
+                        <option value="Troca de Tela">Troca de Tela Notebook</option>
+                        <option value="Troca de Bateria">Troca de Bateria</option>
+                        <option value="Configuração Wi-Fi">Configuração Wi-Fi</option>
+                        <option value="Rede Cabeada">Rede Cabeada</option>
+                        <option value="Suporte Remoto">Suporte Remoto</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" name="message" placeholder="Descreva seu problema ou necessidade..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fab fa-whatsapp"></i> Enviar via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5532984871810" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <div class="logo-text">
+                InfoByte
+                <span>Serviços de Informática</span>
+            </div>
+        </a>
+        <p>&copy; 2026 InfoByte - Arthur Gabriel. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Título do Serviço</h3>
+            <p id="modalDescription">Descrição do serviço</p>
+            <ul class="modal-service-list" id="modalList">
+            </ul>
+            <a href="https://wa.me/5532984871810?text=Olá,%20gostaria%20de%20informações%20sobre%20o%20serviço" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                <i class="fab fa-whatsapp"></i> Agendar Serviço
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Service details data
+        const servicesData = {
+            'formatacao-windows': {
+                title: 'Formatação Windows',
+                description: 'Instalação completa do sistema operacional Windows com todos os recursos necessários.',
+                items: [
+                    'Backup de dados (quando solicitado)',
+                    'Instalação Windows 10/11 original',
+                    'Atualização de drivers',
+                    'Instalação de programas essenciais',
+                    'Configuração de antivírus',
+                    'Otimização do sistema'
+                ]
+            },
+            'formatacao-linux': {
+                title: 'Formatação Linux',
+                description: 'Instalação de distribuições Linux para diferentes necessidades.',
+                items: [
+                    'Instalação Ubuntu, Mint, Debian, Fedora',
+                    'Configuração de particionamento',
+                    'Instalação de drivers',
+                    'Configuração de ambiente desktop',
+                    'Instalação de programas básicos',
+                    'Suporte a dual boot'
+                ]
+            },
+            'formatacao-mac': {
+                title: 'Formatação macOS',
+                description: 'Serviço especializado para dispositivos Apple.',
+                items: [
+                    'Backup completo via Time Machine',
+                    'Reinstalação macOS',
+                    'Recuperação de dados',
+                    'Configuração de conta iCloud',
+                    'Instalação de aplicativos',
+                    'Configurações de fábrica'
+                ]
+            },
+            'dual-boot': {
+                title: 'Dual Boot',
+                description: 'Instalação de dois sistemas operacionais no mesmo computador.',
+                items: [
+                    'Particionamento do HD/SSD',
+                    'Instalação Windows + Linux',
+                    'Windows + macOS (Hackintosh)',
+                    'Configuração de boot',
+                    'Gerenciamento de partições'
+                ]
+            },
+            'limpeza-interna': {
+                title: 'Limpeza Interna',
+                description: 'Limpeza completa dos componentes internos do computador.',
+                items: [
+                    'Remoção de poeira',
+                    'Limpeza de ventoinhas',
+                    'Verificação de conectores',
+                    'Teste de temperatura',
+                    'Aplicação de ar comprimido',
+                    'Inspeção visual completa'
+                ]
+            },
+            'limpeza-software': {
+                title: 'Otimização Sistema',
+                description: 'Limpeza e otimização do sistema operacional.',
+                items: [
+                    'Remoção de arquivos temporários',
+                    'Limpeza do registro',
+                    'Desinstalação de programas indesejados',
+                    'Configuração de inicialização',
+                    'Otimização de disco',
+                    'Melhoria de performance'
+                ]
+            },
+            'troca-thermal': {
+                title: 'Troca de Pasta Térmica',
+                description: 'Substituição da pasta térmica para melhor dissipação de calor.',
+                items: [
+                    'Remoção da pasta antiga',
+                    'Aplicação de pasta térmica premium',
+                    'Limpeza do cooler',
+                    'Teste de temperatura',
+                    'Verificação de airflow'
+                ]
+            },
+            'remocao-virus': {
+                title: 'Remoção de Vírus',
+                description: 'Eliminação de malwares e proteção do sistema.',
+                items: [
+                    'Varredura completa',
+                    'Remoção de malwares',
+                    'Remoção de ransomwares',
+                    'Instalação de antivírus',
+                    'Configuração de firewall',
+                    'Verificação de sequestro de dados'
+                ]
+            },
+            'recuperacao-dados': {
+                title: 'Recuperação de Dados',
+                description: 'Recuperação de arquivos perdidos ou inacessíveis.',
+                items: [
+                    'Recuperação de arquivos deletados',
+                    'Recuperação de HD corrompido',
+                    'Recuperação de pen drives',
+                    'Recuperação de SSD',
+                    'Restauração de partições',
+                    'Cópia de segurança'
+                ]
+            },
+            'upgrade': {
+                title: 'Upgrade de Hardware',
+                description: 'Melhoria dos componentes do seu computador.',
+                items: [
+                    'Troca de HD por SSD',
+                    'Expansão de memória RAM',
+                    'Upgrade de processador',
+                    'Troca de placa de vídeo',
+                    'Atualização de firmware'
+                ]
+            },
+            'montagem-pc': {
+                title: 'Montagem de PC',
+                description: 'Montagem personalizada de computador.',
+                items: [
+                    'Montagem gamer',
+                    'Montagem workstation',
+                    'Montagem para escritório',
+                    'Gestão de cabos',
+                    'Teste de estabilidade',
+                    'Instalação do sistema'
+                ]
+            },
+            'montagem-computador': {
+                title: 'Montagem de Computador',
+                description: 'Montagem e configuração completa de computador personalizado.',
+                items: [
+                    'Montagem personalizada',
+                    'Seleção de componentes',
+                    'Gestão de cabos',
+                    'Teste de estabilidade',
+                    'Instalação do sistema',
+                    'Configuração completa'
+                ]
+            },
+            'tela': {
+                title: 'Troca de Tela Notebook',
+                description: 'Substituição de tela danificada ou com defeito.',
+                items: [
+                    'Diagnóstico do problema',
+                    'Troca de tela LCD/LED',
+                    'Troca de tela IPS',
+                    'Troca de tela touch',
+                    'Teste pós-reparo'
+                ]
+            },
+            'bateria': {
+                title: 'Troca de Bateria',
+                description: 'Substituição de bateria de notebook.',
+                items: [
+                    'Diagnóstico de bateria',
+                    'Troca de bateria',
+                    'Calibração da bateria',
+                    'Teste de autonomia'
+                ]
+            },
+            'rede-wifi': {
+                title: 'Configuração Wi-Fi',
+                description: 'Instalação e configuração de redes sem fio.',
+                items: [
+                    'Configuração de roteador',
+                    'Configuração de repetidor',
+                    'Rede mesh',
+                    'Segurança Wi-Fi',
+                    'Otimização de sinal'
+                ]
+            },
+            'rede-cabo': {
+                title: 'Rede Cabeada',
+                description: 'Instalação de infraestrutura de rede com cabos.',
+                items: [
+                    'Passagem de cabos',
+                    'Instalação de tomadas',
+                    'Configuração de switch',
+                    'Teste de conectividade',
+                    'Organização de cabos'
+                ]
+            },
+            'compartilhamento': {
+                title: 'Compartilhamento',
+                description: 'Configuração de recursos compartilhados em rede.',
+                items: [
+                    'Compartilhamento de pastas',
+                    'Compartilhamento de impressoras',
+                    'Configuração de NAS',
+                    'Permissões de acesso'
+                ]
+            },
+            'suporte-remoto': {
+                title: 'Suporte Remoto',
+                description: 'Atendimento técnico via acesso remoto.',
+                items: [
+                    'Acesso remoto seguro',
+                    'Resolução de problemas',
+                    'Configurações do sistema',
+                    'Instalação de programas',
+                    'Suporte rápido e eficiente'
+                ]
+            }
+        };
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('active');
+        }
+
+        // Filter services
+        function filterServices(category) {
+            const cards = document.querySelectorAll('.service-card');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal functions
+        function openModal(serviceId) {
+            const modal = document.getElementById('serviceModal');
+            const data = servicesData[serviceId];
+            
+            if (data) {
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalDescription').textContent = data.description;
+                
+                const list = document.getElementById('modalList');
+                list.innerHTML = data.items.map(item => `<li><i class="fas fa-check"></i> ${item}</li>`).join('');
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('serviceModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Send to WhatsApp
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            const text = `Olá, me chamo ${name}%0A%0ATelefone: ${phone}%0AServiço: ${service}%0A%0AMensagem: ${message}`;
+            
+            window.open(`https://wa.me/5532984871810?text=${text}`, '_blank');
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
